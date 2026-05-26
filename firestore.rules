@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net default catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Public configurations
+    match /customizations/{customizationId} {
+      // Allow reading customizer states for profile rendering
+      allow get: if isValidId(customizationId);
+      allow list: if false; // Block query listing/scraping of configs
+      
+      // Allow updates that pass schema-based parameters verification
+      allow create, update: if isValidId(customizationId) 
+        && isValidCustomization(request.resource.data);
+    }
+    
+    // Primitives & Type-Safety Validation Helpers
+    function isValidId(id) { 
+      return id is string 
+        && id.size() <= 64 
+        && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function isValidCustomization(data) {
+      return data.keys().hasAll(['company', 'video', 'hero'])
+        && data.company is map
+        && data.video is map
+        && data.hero is map
+        
+        // Video configs verification
+        && data.video.videoUrl is string
+        && data.video.videoUrl.size() <= 1000
+        && data.video.speed is number
+        && data.video.speed >= 0.1
+        && data.video.speed <= 5.0
+        && data.video.brightness is number
+        && data.video.brightness >= 0
+        && data.video.brightness <= 100
+        
+        // Hero texts content limits
+        && data.hero.mainTitle is string
+        && data.hero.mainTitle.size() <= 500
+        && data.hero.subTitle is string
+        && data.hero.subTitle.size() <= 2000
+        
+        // Basic Company schema size limits
+        && data.company.name is string
+        && data.company.name.size() <= 200;
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "CompanyInfo": {
+      "title": "CompanyInfo",
+      "description": "Basic details of the manufacturing company",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "englishName": { "type": "string" },
+        "representative": { "type": "string" },
+        "regNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "copyright": { "type": "string" }
+      },
+      "required": ["name", "regNumber"]
+    },
+    "MetricCard": {
+      "title": "MetricCard",
+      "description": "Numerical metrics shown on the profile of the company",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "value": { "type": "string" },
+        "suffix": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "label", "value"]
+    },
+    "BusinessCard": {
+      "title": "BusinessCard",
+      "description": "Areas of operations cards",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "title"]
+    },
+    "CapabilityCard": {
+      "title": "CapabilityCard",
+      "description": "Proof of capabilities or quality certifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "title"]
+    },
+    "VideoConfig": {
+      "title": "VideoConfig",
+      "description": "HUD background active movie or simulated parameters",
+      "type": "object",
+      "properties": {
+        "videoUrl": { "type": "string" },
+        "speed": { "type": "number" },
+        "sharpness": { "type": "number" },
+        "brightness": { "type": "number" },
+        "saturation": { "type": "number" },
+        "bgType": { "type": "string" }
+      },
+      "required": ["videoUrl", "speed"]
+    },
+    "HeroConfig": {
+      "title": "HeroConfig",
+      "description": "Text overlays inside hero block",
+      "type": "object",
+      "properties": {
+        "mainTitle": { "type": "string" },
+        "subTitle": { "type": "string" },
+        "primaryBtnText": { "type": "string" },
+        "secondaryBtnText": { "type": "string" }
+      },
+      "required": ["mainTitle", "subTitle"]
+    },
+    "CorporateCustomization": {
+      "title": "CorporateCustomization",
+      "description": "The complete corporate state stored globally",
+      "type": "object",
+      "properties": {
+        "company": { "$ref": "CompanyInfo" },
+        "metrics": {
+          "type": "array"
+        },
+        "business": {
+          "type": "array"
+        },
+        "capabilities": {
+          "type": "array"
+        },
+        "video": { "$ref": "VideoConfig" },
+        "hero": { "$ref": "HeroConfig" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["company", "video", "hero"]
+    }
+  },
+  "firestore": {
+    "/customizations/{customizationId}": {
+      "schema": "CorporateCustomization",
+      "description": "Holds the public B2B corporate settings and video customizations config synced from administrative entries"
+    }
+  }
+}

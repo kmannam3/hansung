@@ -1,0 +1,6 @@
+{
+  "name": "한성정밀 (Hanseong Precision)",
+  "description": "글로벌 제조업 및 산업 자동화 솔루션 기업 한성정밀의 공식 홈페이지. 고정밀 가공, 설비 제작, OEM 솔루션 제공 및 문의 기능 포함.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
